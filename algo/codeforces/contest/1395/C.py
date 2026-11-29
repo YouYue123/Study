@@ -14,17 +14,22 @@ def solve():
     b = list(map(int, input().split()))
     assert(len(a) == n)
     assert(len(b) == m)
-    def ok (mask: int):
-        return all(
-            any((x & y) | mask == mask for y in b) 
-            for x in a
-        )
-    mask = (1 << 9) - 1
-    for b in range(8, -1, -1):
-        if ok(mask ^ (1 << b)):
-            mask ^= 1 << b
+    max_d = 32
+    mask = (1 << max_d) - 1
+    def is_ok(mask: int) -> bool:
+        for x in a:
+            ok = False
+            for y in b:
+                if (x & y) | mask == mask:
+                    ok = True
+                    break
+            if not ok:
+                return False
+        return True
+    for d in range(max_d - 1, -1, -1):
+        if is_ok(mask ^ (1 << d)):
+            mask ^= (1 << d)
     print(mask)
-
 
 def main():
     solve()
