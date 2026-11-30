@@ -1,49 +1,29 @@
 import sys
-from collections import defaultdict, Counter, deque
-from heapq import heapify, heappop, heappush, heappushpop, heapreplace
-from itertools import pairwise, accumulate
-from math import inf
-from types import GeneratorType
 
 input = sys.stdin.readline
 MOD = 10 ** 9 + 7
-N = 200000
-pref = [
-    list(
-        accumulate(
-            ((i >> b) & 1 for i in range(N + 1)), 
-            initial=0
-        )
-    ) 
-    for b in range(18)
-]
+MAX_N = (10 ** 5) * 2 + 1
+MAX_BIT = MAX_N.bit_length()
+pre = [[0] * (MAX_N + 1) for _ in range(MAX_BIT)]
+for b in range(MAX_BIT):
+    for num in range(MAX_N):
+        pre[b][num + 1] = pre[b][num] + ((num >> b) & 1)
+        # if b == 0 and num == 3:
+        #     print(pre[b][num])
+        #     print((num >> b) & 1)
+        #     print(pre[b][num] + (num >> b) & 1)
+        #     print(pre[b][num + 1])
+
 def solve():
     l, r = map(int, input().split())
-    # 1, 2
+    best = 0
+    for b in range(MAX_BIT):
+        best = max(best, pre[b][r + 1] - pre[b][l])
+    # 00
     # 01
     # 10
-    # 2, 8
-    # 0010
-    # 0011
-    # 0100
-    # 0101
-    # 0110
-    # 0111
-    # 1000
-    # 4, 5
-    # 100
-    # 101
-    d = r.bit_length()
-    # cnt = [0] * (d + 1)
-    # # print(1 & ())
-    # # for i in range(d, 0, -1):
-    # for num in range(l, r + 1):
-    #     cur_d = num.bit_length()
-    #     while cur_d >= 0:
-    #         if num & (1 << cur_d) > 0:
-    #             cnt[cur_d] += 1
-    #         cur_d -= 1
-    best = max(pref[b][r + 1] - pref[b][l] for b in range(18))
+    # 11
+    # print(pre[0][3])
     print(r - l + 1 - best)
 
 def main():

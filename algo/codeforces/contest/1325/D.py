@@ -14,7 +14,7 @@ def solve():
     # sum -> v
     # 2 3
     # 11
-    
+    # x + y
     if v < u or (v - u) % 2 == 1:
         print(-1)
         return
