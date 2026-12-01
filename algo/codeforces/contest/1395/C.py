@@ -28,7 +28,7 @@ def solve():
         return True
     for d in range(max_d - 1, -1, -1):
         if ok(ans ^ (1 << d)):
-            ans ^= (1 << d)
+            ans ^= (1 << d) 
     
     print(ans)
 
