@@ -35,8 +35,8 @@ def solve():
                     x //= prime
         return factors
     n_factors = get_factors(n)
-    ans = set()
-    ans.add(1)
+    ans = []
+    ans.append(1)
     cur_p = 1
     for num in range(2, n):
         ok = True
@@ -46,7 +46,7 @@ def solve():
                 break
         if ok:
             cur_p = (cur_p * num) % n
-            ans.add(num)
+            ans.append(num)
     # print(ans)
     if cur_p % n != 1:
         ans.remove(cur_p % n)
