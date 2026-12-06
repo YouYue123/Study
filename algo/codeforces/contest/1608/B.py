@@ -10,23 +10,19 @@ MOD = 10 ** 9 + 7
 
 def solve():
     n, a, b = map(int, input().split())
-    ans = []
+    ans = [ x for x in range(1, n + 1)]
     left, right = 1, n
     if abs(a - b) <= 1 and a + b <= n - 2:
-        order = 0 if a > b else 1 # 0 for U, 1 for D
-        while left <= right:
-            if order == 0:
-                ans.append(left)
-                left += 1
-            else:
-                ans.append(right)
-                right -= 1
-            if order == 0 and a > 0:
-                order = 1
-                a -= 1
-            elif order == 1 and b > 0:
-                order = 0
-                b -= 1
+        t, start = min(a, b), 1
+        if a < b:
+            ans[0], ans[1] = ans[1], ans[0]
+            start = 2
+        elif a > b:
+            ans[-2], ans[-1] = ans[-1], ans[-2]
+        for i in range(start, start + 2 * t, 2):
+            ans[i], ans[i + 1] = ans[i + 1], ans[i]
+    else:
+        ans = []
     if ans:
         print(*ans)
     else:
