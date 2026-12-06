@@ -21,7 +21,7 @@ def solve():
             ans[-2], ans[-1] = ans[-1], ans[-2]
         for i in range(start, start + 2 * t, 2):
             ans[i], ans[i + 1] = ans[i + 1], ans[i]
-    else:
+    else: 
         ans = []
     if ans:
         print(*ans)
