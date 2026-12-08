@@ -12,13 +12,8 @@ def solve():
     n = int(input())
     a = list(map(int, input().split()))
     assert(n == len(a))
-    # 5 1 4 3 6 2
-    # for i in range(1, n):
-    #     if a[i] < a[0]:
-    ans = a[0] < a[n - 1]
-    print("YES") if ans else print("NO")
-
-
+    print("YES") if a[0] < a[-1] else print("NO")
+    # 7 9 8 5 4 3 2 6
 def main():
     T = int(input())
     for _ in range(T):
