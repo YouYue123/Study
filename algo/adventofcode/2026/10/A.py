@@ -4,7 +4,7 @@ from heapq import heapify, heappop, heappush, heappushpop, heapreplace
 from itertools import pairwise
 from math import inf
 from types import GeneratorType
-
+from functools import cache
 input = sys.stdin.readline
 MOD = 10 ** 9 + 7
 INF = MOD
@@ -50,6 +50,7 @@ def solve():
                     final_dist[at_idx][s_idx] = n_d
                 q.append(((n_x, n_y, n_d), (o_x, o_y)))
                 dist[(o_x, o_y)][(n_x, n_y)] = n_d
+        @cache
         def dfs(i: int, cur_mask: int) -> int:
             if i == len(at_coord_to_idx):
                 return 0
