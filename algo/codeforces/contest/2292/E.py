@@ -10,23 +10,20 @@ MOD = 10 ** 9 + 7
 
 def solve():
     a, x, k = map(int, input().split())
-    n = k + 1          # 最多 k+1 段
-    B = a - 1          # 预算：总 cost 不能超过 a-1
-    R = 0              # 存活轮数
-    j = 0
+    diff, r, cur_layer = a - 1, 0, 0
     while True:
-        c = (1 << j) - x          # 把一段从 j 轮加长到 j+1 轮的代价
-        if c <= 0:
-            B -= c * n            # 负代价：每段都加长，还能多攒预算
-            R += n
+        cost = (1 << cur_layer) - x
+        if cost <= 0:
+            diff -= cost * (k + 1)
+            r += (k + 1)
         else:
-            t = min(n, B // c)
-            R += t
-            B -= t * c
-            if t < n:
-                break             # 这一层都填不满，更高层更贵
-        j += 1
-    print(a + R * x)
+            t = min(k + 1, diff // cost)
+            r += t
+            diff -= t * cost
+            if t < k + 1:
+                break
+        cur_layer += 1
+    print(a + r * x)
         
 
 def main():
