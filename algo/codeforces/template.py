@@ -4,7 +4,7 @@ from heapq import heapify, heappop, heappush, heappushpop, heapreplace
 from itertools import pairwise
 from math import inf
 from types import GeneratorType
-
+from bisect import bisect_left, bisect_right
 input = sys.stdin.readline
 MOD = 10 ** 9 + 7
 
