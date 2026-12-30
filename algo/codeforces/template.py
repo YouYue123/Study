@@ -6,7 +6,7 @@ from types import GeneratorType
 from bisect import bisect_left, bisect_right
 input = sys.stdin.readline
 MOD = 10 ** 9 + 7
-
+INF = MOD + 10 ** 9 + 3
 def solve():
     n, m, _ = map(int, input().split())
     a = list(map(int, input().split()))
