@@ -17,7 +17,7 @@ def solve():
         diff[i] = a[i] - a[i - 1]
     # print("diff:", diff)
     # target diff arr zero + level to 0
-    # action 1 -> diff[i + 1] += 1
+    # action 1 -> diff[i] += 1
     # action 2 -> diff[i] -= 1
     # action 3 -> all level up 1
     first, ans = a[0], 0
