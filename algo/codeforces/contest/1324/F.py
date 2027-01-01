@@ -18,38 +18,33 @@ def solve():
         v -= 1
         g[u].append(v)
         g[v].append(u)
+    def get_c(x: int) -> int:
+        return 1 if a[x] == 1 else -1
     order, parent = [0], [-1] * n
     for u in order:
         for v in g[u]:
             if parent[u] != v:
                 parent[v] = u
                 order.append(v)
-    def get_gain(x: int) -> int:
-        return 1 if a[x] == 1 else -1
     down = [0] * n
     for u in range(n):
-        down[u] = get_gain(u)
-    # print("before down", down)
+        down[u] = get_c(u)
     for i in range(n - 1, -1, -1):
         u = order[i]
         v = parent[u]
         if v != -1:
-            down[v] += max(0, down[u])
-    # print("down", down)
-    # ans = [0] * n
-    # ans[0] = down[0]
-    up = [0] * n
+            down[v] = down[v] + max(0, down[u])
+    up = [-INF] * n
     for i in range(1, n):
         u = order[i]
         v = parent[u]
-        up[u] = max(up[v], 0) + down[v] - max(0, down[u])
-    # print("up", up)
+        up[u] = max(0, up[v]) + down[v] - max(0, down[u])
     ans = []
     for u in range(n):
-        ans.append(down[u] + max(0, up[u]))
+        ans.append(
+            down[u] + max(0, up[u])
+        )
     print(*ans)
-
-
 def main():
     solve()
 
