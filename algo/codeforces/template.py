@@ -4,6 +4,7 @@ from heapq import heapify, heappop, heappush, heappushpop, heapreplace
 from math import inf
 from types import GeneratorType
 from bisect import bisect_left, bisect_right
+from itertools import accumulate
 input = sys.stdin.readline
 MOD = 10 ** 9 + 7
 INF = MOD + 10 ** 9 + 3
